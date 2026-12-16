@@ -1,0 +1,21 @@
+Please first ``pip install -U qiskit`` to enable related functionality in translation module
+
+======================================================================
+=== n=8 (16x16=256)  m=32  naive=0.489 ===
+  [teacher]  U-Net test TV = 0.218  (182273 params, 18s)
+  --- L=12  (PQC params = 216) ---
+    [cls-matched] test TV = 0.257  (142 params, 6s)
+    [PQC-overfit] memorize-8 train TV = 0.295  (5598s)
+    [PQC-distill] test TV = 0.382  (4257s)
+    >>> gap (PQC - param-matched classical) = +0.125
+  --- L=24  (PQC params = 432) ---
+    [cls-matched] test TV = 0.244  (326 params, 6s)
+    [PQC-overfit] memorize-8 train TV = 0.252  (11658s)
+    [PQC-distill] test TV = 0.373  (56305s)
+    >>> gap (PQC - param-matched classical) = +0.129
+
+======================================================================
+=== n=10 (32x32=1024)  m=32  naive=0.818 ===
+  [teacher]  U-Net test TV = 0.245  (182273 params, 9s)
+  --- L=12  (PQC params = 264) ---
+    [cls-matched] test TV = 0.269  (225 params, 3s)

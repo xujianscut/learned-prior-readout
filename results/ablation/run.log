@@ -1,0 +1,237 @@
+
+========================================================================
+=== n=8  (16x16 = 256 outcomes) ===
+  [match] shot     severity 1.5..530                max|naive-target| = 0.0203
+  [match] poisson  severity 1..528                  max|naive-target| = 0.0517
+  [match] gauss    severity 1..0.00158              max|naive-target| = 0.1267
+  [match] blur     severity 64..0.493               max|naive-target| = 0.1535
+  [match] mask     severity 0.95..0.117             max|naive-target| = 0.0077
+  [train] shot     restored TV = [0.479, 0.428, 0.334, 0.279, 0.233, 0.196, 0.157, 0.128, 0.103, 0.087]
+  [train] poisson  restored TV = [0.497, 0.419, 0.343, 0.279, 0.236, 0.197, 0.16, 0.13, 0.11, 0.095]
+  [train] gauss    restored TV = [0.528, 0.525, 0.5, 0.351, 0.226, 0.143, 0.099, 0.071, 0.056, 0.048]
+  [train] blur     restored TV = [0.258, 0.258, 0.258, 0.273, 0.2, 0.131, 0.086, 0.061, 0.051, 0.05]
+  [train] mask     restored TV = [0.469, 0.377, 0.284, 0.205, 0.152, 0.115, 0.089, 0.072, 0.062, 0.054]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.157     0.159     0.349     0.398     0.155
+    poisson        0.162     0.160     0.300     0.393     0.159
+    gauss          0.257     0.260     0.100     0.265     0.273
+    blur           0.425     0.430     0.244     0.086     0.382
+    mask           0.244     0.247     0.446     0.330     0.090
+  (n=8 done in 227s)
+
+========================================================================
+=== n=10  (32x32 = 1024 outcomes) ===
+  [match] shot     severity 7.5..2.16e+03           max|naive-target| = 0.0023
+  [match] poisson  severity 7.53..2.16e+03          max|naive-target| = 0.0014
+  [match] gauss    severity 1..0.000395             max|naive-target| = 0.1248
+  [match] blur     severity 64..0.791               max|naive-target| = 0.1553
+  [match] mask     severity 0.95..0.12              max|naive-target| = 0.0021
+  [train] shot     restored TV = [0.436, 0.336, 0.244, 0.187, 0.153, 0.127, 0.106, 0.085, 0.071, 0.06]
+  [train] poisson  restored TV = [0.409, 0.314, 0.24, 0.193, 0.158, 0.133, 0.109, 0.089, 0.074, 0.064]
+  [train] gauss    restored TV = [0.544, 0.54, 0.479, 0.261, 0.138, 0.092, 0.069, 0.055, 0.046, 0.042]
+  [train] blur     restored TV = [0.422, 0.418, 0.414, 0.36, 0.215, 0.139, 0.11, 0.102, 0.097, 0.091]
+  [train] mask     restored TV = [0.361, 0.194, 0.112, 0.072, 0.056, 0.046, 0.041, 0.037, 0.035, 0.034]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.105     0.104     0.184     0.369     0.093
+    poisson        0.109     0.110     0.164     0.352     0.096
+    gauss          0.180     0.184     0.069     0.283     0.175
+    blur           0.346     0.347     0.216     0.110     0.332
+    mask           0.189     0.188     0.445     0.354     0.040
+  (n=10 done in 215s)
+
+========================================================================
+=== n=12  (64x64 = 4096 outcomes) ===
+  [match] shot     severity 30.6..8.64e+03          max|naive-target| = 0.0006
+  [match] poisson  severity 30.9..8.64e+03          max|naive-target| = 0.0016
+  [match] gauss    severity 1..9.87e-05             max|naive-target| = 0.1241
+  [match] blur     severity 64..1.58                max|naive-target| = 0.1583
+  [match] mask     severity 0.95..0.12              max|naive-target| = 0.0017
+  [train] shot     restored TV = [0.252, 0.165, 0.126, 0.104, 0.091, 0.081, 0.071, 0.062, 0.054, 0.048]
+  [train] poisson  restored TV = [0.253, 0.17, 0.13, 0.107, 0.094, 0.083, 0.072, 0.061, 0.053, 0.047]
+  [train] gauss    restored TV = [0.613, 0.612, 0.398, 0.155, 0.095, 0.068, 0.052, 0.043, 0.038, 0.036]
+  [train] blur     restored TV = [0.53, 0.536, 0.519, 0.359, 0.2, 0.151, 0.114, 0.084, 0.071, 0.068]
+  [train] mask     restored TV = [0.156, 0.079, 0.055, 0.043, 0.037, 0.032, 0.028, 0.025, 0.024, 0.023]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.071     0.071     0.098     0.356     0.060
+    poisson        0.072     0.071     0.062     0.340     0.061
+    gauss          0.103     0.102     0.053     0.289     0.098
+    blur           0.187     0.187     0.130     0.114     0.172
+    mask           0.128     0.128     0.280     0.325     0.028
+  (n=12 done in 382s)
+
+========================================================================
+=== (a) RESOURCE: severity needed for a fixed naive error, vs n ===
+  naive=0.95: shot 1.5,7.5,30.6 | poisson 1,7.53,30.9 | gauss 1,1,1 | blur 64,64,64 | mask 0.95,0.95,0.95
+  naive=0.88: shot 4.5,19.5,77.5 | poisson 4.8,19.7,77.8 | gauss 1,1,1 | blur 64,64,64 | mask 0.881,0.88,0.88
+  naive=0.78: shot 9.5,38.5,153 | poisson 9.51,38.6,154 | gauss 0.0895,0.0225,0.00553 | blur 8.6,18.4,36 | mask 0.779,0.781,0.78
+  naive=0.66: shot 16.5,65.5,262 | poisson 16.4,65.8,263 | gauss 0.0257,0.00645,0.00161 | blur 2.84,5.91,11.9 | mask 0.656,0.662,0.66
+  naive=0.54: shot 24.6,102,408 | poisson 25.8,103,410 | gauss 0.014,0.0035,0.000874 | blur 1.79,3.67,7.36 | mask 0.541,0.54,0.54
+  naive=0.43: shot 39.1,160,639 | poisson 39.9,161,639 | gauss 0.00874,0.00219,0.000547 | blur 1.24,2.52,5.05 | mask 0.431,0.429,0.43
+  naive=0.33: shot 68.8,279,1.12e+03 | poisson 69.3,280,1.12e+03 | gauss 0.0057,0.00142,0.000355 | blur 0.91,1.83,3.65 | mask 0.328,0.33,0.33
+  naive=0.24: shot 131,531,2.13e+03 | poisson 133,534,2.13e+03 | gauss 0.00366,0.000912,0.000227 | blur 0.689,1.34,2.68 | mask 0.238,0.238,0.24
+  naive=0.17: shot 263,1.08e+03,4.28e+03 | poisson 263,1.07e+03,4.29e+03 | gauss 0.00237,0.000593,0.000148 | blur 0.563,1.01,2.03 | mask 0.171,0.171,0.17
+  naive=0.12: shot 530,2.16e+03,8.64e+03 | poisson 528,2.16e+03,8.64e+03 | gauss 0.00158,0.000395,9.87e-05 | blur 0.493,0.791,1.58 | mask 0.117,0.12,0.12
+
+(qubit order in each cell: [8, 10, 12])
+saved /work1/jianxu/mcd/ablation/ablation.json
+
+========================================================================
+=== n=8  (16x16 = 256 outcomes) ===
+  [match] shot     severity 1.5..529                max|naive-target| = 0.0200
+  [match] poisson  severity 1..534                  max|naive-target| = 0.0532
+  [match] gauss    severity 1..0.00158              max|naive-target| = 0.1272
+  [match] blur     severity 64..0.493               max|naive-target| = 0.1535
+  [match] mask     severity 0.95..0.119             max|naive-target| = 0.0047
+  [train] shot     restored TV = [0.48, 0.434, 0.345, 0.281, 0.231, 0.195, 0.16, 0.129, 0.106, 0.093]
+  [train] poisson  restored TV = [0.506, 0.408, 0.332, 0.273, 0.235, 0.197, 0.157, 0.126, 0.1, 0.082]
+  [train] gauss    restored TV = [0.537, 0.535, 0.515, 0.379, 0.242, 0.158, 0.109, 0.084, 0.071, 0.065]
+  [train] blur     restored TV = [0.26, 0.26, 0.243, 0.262, 0.155, 0.102, 0.072, 0.058, 0.06, 0.064]
+  [train] mask     restored TV = [0.48, 0.393, 0.291, 0.207, 0.152, 0.116, 0.089, 0.07, 0.058, 0.051]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.162     0.160     0.257     0.361     0.162
+    poisson        0.157     0.158     0.278     0.380     0.157
+    gauss          0.232     0.227     0.110     0.290     0.231
+    blur           0.421     0.420     0.230     0.072     0.379
+    mask           0.250     0.253     0.469     0.339     0.090
+  (n=8 done in 192s)
+
+========================================================================
+=== n=10  (32x32 = 1024 outcomes) ===
+  [match] shot     severity 7.5..2.17e+03           max|naive-target| = 0.0019
+  [match] poisson  severity 7.63..2.17e+03          max|naive-target| = 0.0025
+  [match] gauss    severity 1..0.000395             max|naive-target| = 0.1247
+  [match] blur     severity 64..0.791               max|naive-target| = 0.1553
+  [match] mask     severity 0.95..0.119             max|naive-target| = 0.0023
+  [train] shot     restored TV = [0.41, 0.299, 0.215, 0.171, 0.145, 0.126, 0.104, 0.085, 0.072, 0.061]
+  [train] poisson  restored TV = [0.403, 0.287, 0.214, 0.169, 0.144, 0.122, 0.102, 0.084, 0.071, 0.061]
+  [train] gauss    restored TV = [0.531, 0.531, 0.479, 0.26, 0.138, 0.093, 0.07, 0.056, 0.049, 0.046]
+  [train] blur     restored TV = [0.438, 0.434, 0.439, 0.42, 0.229, 0.134, 0.098, 0.073, 0.061, 0.058]
+  [train] mask     restored TV = [0.374, 0.207, 0.116, 0.079, 0.061, 0.049, 0.041, 0.035, 0.032, 0.029]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.104     0.103     0.156     0.371     0.090
+    poisson        0.102     0.102     0.182     0.372     0.088
+    gauss          0.156     0.158     0.070     0.291     0.158
+    blur           0.324     0.324     0.183     0.098     0.317
+    mask           0.187     0.187     0.487     0.379     0.041
+  (n=10 done in 201s)
+
+========================================================================
+=== n=12  (64x64 = 4096 outcomes) ===
+  [match] shot     severity 31.3..8.64e+03          max|naive-target| = 0.0010
+  [match] poisson  severity 30.9..8.65e+03          max|naive-target| = 0.0014
+  [match] gauss    severity 1..9.87e-05             max|naive-target| = 0.1239
+  [match] blur     severity 64..1.58                max|naive-target| = 0.1583
+  [match] mask     severity 0.95..0.12              max|naive-target| = 0.0023
+  [train] shot     restored TV = [0.235, 0.16, 0.124, 0.102, 0.09, 0.08, 0.068, 0.059, 0.051, 0.044]
+  [train] poisson  restored TV = [0.26, 0.172, 0.126, 0.105, 0.092, 0.081, 0.071, 0.061, 0.053, 0.047]
+  [train] gauss    restored TV = [0.617, 0.615, 0.408, 0.15, 0.088, 0.067, 0.052, 0.041, 0.035, 0.032]
+  [train] blur     restored TV = [0.561, 0.559, 0.541, 0.407, 0.237, 0.155, 0.112, 0.083, 0.071, 0.069]
+  [train] mask     restored TV = [0.184, 0.092, 0.057, 0.043, 0.036, 0.032, 0.03, 0.029, 0.029, 0.03]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.068     0.069     0.083     0.356     0.059
+    poisson        0.071     0.071     0.058     0.347     0.063
+    gauss          0.129     0.128     0.052     0.293     0.120
+    blur           0.262     0.262     0.175     0.112     0.239
+    mask           0.150     0.150     0.188     0.350     0.030
+  (n=12 done in 378s)
+
+========================================================================
+=== (a) RESOURCE: severity needed for a fixed naive error, vs n ===
+  naive=0.95: shot 1.5,7.5,31.3 | poisson 1,7.63,30.9 | gauss 1,1,1 | blur 64,64,64 | mask 0.95,0.95,0.95
+  naive=0.88: shot 4.5,19.5,77.5 | poisson 4.82,19.4,77.7 | gauss 1,1,1 | blur 64,64,64 | mask 0.879,0.879,0.88
+  naive=0.78: shot 9.5,38.5,153 | poisson 9.61,38.7,153 | gauss 0.0892,0.0222,0.00554 | blur 8.6,18.4,36 | mask 0.777,0.78,0.781
+  naive=0.66: shot 16.5,65.5,262 | poisson 16.5,66.2,263 | gauss 0.0259,0.00646,0.00161 | blur 2.84,5.91,11.9 | mask 0.66,0.659,0.661
+  naive=0.54: shot 25.4,102,409 | poisson 25.8,103,408 | gauss 0.014,0.0035,0.000873 | blur 1.79,3.67,7.36 | mask 0.539,0.54,0.541
+  naive=0.43: shot 39.5,160,638 | poisson 40.2,161,639 | gauss 0.00878,0.00219,0.000546 | blur 1.24,2.52,5.05 | mask 0.428,0.43,0.43
+  naive=0.33: shot 68.2,280,1.12e+03 | poisson 68.9,281,1.12e+03 | gauss 0.00569,0.00142,0.000355 | blur 0.91,1.83,3.65 | mask 0.332,0.329,0.331
+  naive=0.24: shot 132,534,2.13e+03 | poisson 132,533,2.14e+03 | gauss 0.00364,0.000913,0.000228 | blur 0.689,1.34,2.68 | mask 0.241,0.238,0.239
+  naive=0.17: shot 264,1.07e+03,4.3e+03 | poisson 264,1.07e+03,4.29e+03 | gauss 0.00238,0.000593,0.000148 | blur 0.563,1.01,2.03 | mask 0.171,0.169,0.17
+  naive=0.12: shot 529,2.17e+03,8.64e+03 | poisson 534,2.17e+03,8.65e+03 | gauss 0.00158,0.000395,9.87e-05 | blur 0.493,0.791,1.58 | mask 0.119,0.119,0.12
+
+(qubit order in each cell: [8, 10, 12])
+saved /work1/jianxu/mcd/ablation/ablation.json
+
+========================================================================
+=== n=8  (16x16 = 256 outcomes) ===
+  [match] shot     severity 1.5..525                max|naive-target| = 0.0181
+  [match] poisson  severity 1..531                  max|naive-target| = 0.0506
+  [match] gauss    severity 1..0.00158              max|naive-target| = 0.1280
+  [match] blur     severity 64..0.493               max|naive-target| = 0.1535
+  [match] mask     severity 0.951..0.121            max|naive-target| = 0.0066
+  [train] shot     restored TV = [0.469, 0.43, 0.331, 0.278, 0.235, 0.196, 0.16, 0.128, 0.103, 0.087]
+  [train] poisson  restored TV = [0.497, 0.41, 0.346, 0.29, 0.241, 0.201, 0.161, 0.128, 0.101, 0.084]
+  [train] gauss    restored TV = [0.527, 0.524, 0.496, 0.345, 0.215, 0.14, 0.099, 0.071, 0.056, 0.048]
+  [train] blur     restored TV = [0.328, 0.324, 0.359, 0.304, 0.189, 0.133, 0.098, 0.071, 0.059, 0.057]
+  [train] mask     restored TV = [0.483, 0.387, 0.289, 0.21, 0.158, 0.126, 0.098, 0.081, 0.07, 0.062]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.161     0.162     0.334     0.394     0.163
+    poisson        0.162     0.161     0.273     0.370     0.157
+    gauss          0.266     0.265     0.097     0.253     0.270
+    blur           0.362     0.360     0.193     0.098     0.343
+    mask           0.246     0.245     0.471     0.368     0.098
+  (n=8 done in 183s)
+
+========================================================================
+=== n=10  (32x32 = 1024 outcomes) ===
+  [match] shot     severity 7.5..2.16e+03           max|naive-target| = 0.0023
+  [match] poisson  severity 7.77..2.16e+03          max|naive-target| = 0.0032
+  [match] gauss    severity 1..0.000396             max|naive-target| = 0.1243
+  [match] blur     severity 64..0.791               max|naive-target| = 0.1553
+  [match] mask     severity 0.949..0.119            max|naive-target| = 0.0032
+  [train] shot     restored TV = [0.38, 0.278, 0.207, 0.165, 0.141, 0.121, 0.102, 0.084, 0.07, 0.06]
+  [train] poisson  restored TV = [0.406, 0.293, 0.216, 0.175, 0.146, 0.126, 0.105, 0.088, 0.073, 0.064]
+  [train] gauss    restored TV = [0.544, 0.541, 0.503, 0.248, 0.136, 0.092, 0.069, 0.055, 0.046, 0.042]
+  [train] blur     restored TV = [0.469, 0.47, 0.472, 0.427, 0.201, 0.121, 0.09, 0.075, 0.071, 0.07]
+  [train] mask     restored TV = [0.343, 0.189, 0.115, 0.077, 0.059, 0.048, 0.041, 0.037, 0.033, 0.032]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.103     0.101     0.231     0.373     0.088
+    poisson        0.105     0.105     0.178     0.370     0.093
+    gauss          0.189     0.189     0.069     0.271     0.192
+    blur           0.283     0.281     0.180     0.090     0.273
+    mask           0.192     0.193     0.480     0.366     0.041
+  (n=10 done in 194s)
+
+========================================================================
+=== n=12  (64x64 = 4096 outcomes) ===
+  [match] shot     severity 31.4..8.65e+03          max|naive-target| = 0.0011
+  [match] poisson  severity 30.8..8.64e+03          max|naive-target| = 0.0019
+  [match] gauss    severity 1..9.87e-05             max|naive-target| = 0.1236
+  [match] blur     severity 64..1.58                max|naive-target| = 0.1583
+  [match] mask     severity 0.95..0.119             max|naive-target| = 0.0018
+  [train] shot     restored TV = [0.233, 0.16, 0.123, 0.102, 0.089, 0.079, 0.069, 0.059, 0.051, 0.045]
+  [train] poisson  restored TV = [0.282, 0.195, 0.139, 0.11, 0.094, 0.082, 0.071, 0.062, 0.053, 0.047]
+  [train] gauss    restored TV = [0.621, 0.622, 0.464, 0.17, 0.095, 0.068, 0.052, 0.041, 0.034, 0.031]
+  [train] blur     restored TV = [0.566, 0.567, 0.545, 0.454, 0.243, 0.155, 0.109, 0.087, 0.082, 0.082]
+  [train] mask     restored TV = [0.196, 0.108, 0.065, 0.051, 0.042, 0.037, 0.034, 0.032, 0.031, 0.031]
+  [transfer @ naive=0.33]  rows=train, cols=test
+                    shot   poisson     gauss      blur      mask
+    shot           0.069     0.069     0.104     0.350     0.058
+    poisson        0.071     0.071     0.139     0.366     0.059
+    gauss          0.105     0.105     0.052     0.280     0.099
+    blur           0.234     0.235     0.142     0.109     0.212
+    mask           0.119     0.119     0.154     0.316     0.034
+  (n=12 done in 376s)
+
+========================================================================
+=== (a) RESOURCE: severity needed for a fixed naive error, vs n ===
+  naive=0.95: shot 1.5,7.5,31.4 | poisson 1,7.77,30.8 | gauss 1,1,1 | blur 64,64,64 | mask 0.951,0.949,0.95
+  naive=0.88: shot 4.5,19.5,77.5 | poisson 4.9,19.6,77.5 | gauss 1,1,1 | blur 64,64,64 | mask 0.882,0.879,0.88
+  naive=0.78: shot 9.5,38.5,153 | poisson 9.58,38.8,153 | gauss 0.0885,0.0226,0.00559 | blur 8.6,18.4,36 | mask 0.779,0.78,0.78
+  naive=0.66: shot 16.3,65.5,262 | poisson 16.6,66.4,263 | gauss 0.0257,0.00647,0.00161 | blur 2.84,5.91,11.9 | mask 0.659,0.659,0.66
+  naive=0.54: shot 24.6,102,408 | poisson 25.8,103,410 | gauss 0.014,0.00349,0.000873 | blur 1.79,3.67,7.36 | mask 0.54,0.539,0.54
+  naive=0.43: shot 38.5,160,640 | poisson 40.2,161,639 | gauss 0.00881,0.00219,0.000546 | blur 1.24,2.52,5.05 | mask 0.429,0.43,0.431
+  naive=0.33: shot 68.8,280,1.11e+03 | poisson 68.8,282,1.11e+03 | gauss 0.00569,0.00142,0.000355 | blur 0.91,1.83,3.65 | mask 0.329,0.33,0.329
+  naive=0.24: shot 132,536,2.13e+03 | poisson 131,536,2.14e+03 | gauss 0.00364,0.000912,0.000228 | blur 0.689,1.34,2.68 | mask 0.239,0.24,0.241
+  naive=0.17: shot 261,1.07e+03,4.28e+03 | poisson 262,1.07e+03,4.29e+03 | gauss 0.00238,0.000592,0.000148 | blur 0.563,1.01,2.03 | mask 0.172,0.17,0.17
+  naive=0.12: shot 525,2.16e+03,8.65e+03 | poisson 531,2.16e+03,8.64e+03 | gauss 0.00158,0.000396,9.87e-05 | blur 0.493,0.791,1.58 | mask 0.121,0.119,0.119
+
+(qubit order in each cell: [8, 10, 12])
+saved /work1/jianxu/mcd/ablation/ablation.json

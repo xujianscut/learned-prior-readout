@@ -1,0 +1,18 @@
+{
+  "12": {
+    "side": 64,
+    "naive": 0.9499173164367676,
+    "depths": {
+      "12": {
+        "pqc_params": 312,
+        "cls_matched": 0.3162878155708313,
+        "cls_matched_params": 225,
+        "pqc_overfit8_train": 0.44013142585754395,
+        "pqc_distill_test": 0.48550976316134137,
+        "gap_pqc_minus_clsmatched": 0.16922194759051007
+      }
+    },
+    "teacher": 0.2585585415363312,
+    "teacher_params": 182273
+  }
+}

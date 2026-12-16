@@ -1,0 +1,26 @@
+{
+  "8": {
+    "side": 16,
+    "naive": 0.4890516996383667,
+    "depths": {
+      "12": {
+        "pqc_params": 216,
+        "cls_matched": 0.2569158673286438,
+        "cls_matched_params": 142,
+        "pqc_overfit8_train": 0.29500624537467957,
+        "pqc_distill_test": 0.3823261260986328,
+        "gap_pqc_minus_clsmatched": 0.125410258769989
+      },
+      "24": {
+        "pqc_params": 432,
+        "cls_matched": 0.2438356876373291,
+        "cls_matched_params": 326,
+        "pqc_overfit8_train": 0.25205716490745544,
+        "pqc_distill_test": 0.37323776880900067,
+        "gap_pqc_minus_clsmatched": 0.12940208117167157
+      }
+    },
+    "teacher": 0.21815502643585205,
+    "teacher_params": 182273
+  }
+}
